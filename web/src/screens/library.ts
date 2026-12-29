@@ -11,6 +11,7 @@ import { t } from '../i18n';
 import { allBooks, allPassages, deleteBook, deletePassage, getBook, getPassage, restorePassage, savePassage, passagesOf, updateBook, type Book, type Passage, changePassage } from '../db';
 import { back, currentBook, go, setBook } from '../state';
 import { coverSrc } from '../cover-src';
+import { addExamples, removeExamples } from '../examples';
 import { langPicker } from './camera';
 import { prefs, updatePrefs } from '../preferences';
 import { sortStretch } from '../sort-field';
@@ -123,6 +124,16 @@ export async function libraryScreen(root: HTMLElement, isbn?: string, view: 'lib
       h('div', { class: 'row end' }, remove,
         h('button', { onclick: () => actions.close(), autofocus: true }, t('Cancel')), save));
     showLayer(actions);
+  }
+
+  async function tryExamples(button: HTMLButtonElement) {
+    button.disabled = true;
+    try { await addExamples(); refresh(); }
+    catch { button.disabled = false; toast(t('Couldn’t load the examples. Check the connection and try again.')); }
+  }
+  async function dropExamples() {
+    try { await removeExamples(); toast(t('Examples removed')); refresh(); }
+    catch { toast(t('Couldn’t remove the examples. Try again.')); }
   }
 
   function bookRow(b: Book) {
@@ -242,7 +253,8 @@ export async function libraryScreen(root: HTMLElement, isbn?: string, view: 'lib
       empty.hidden = found;
       paintMeta();
       put(empty, found ? null : books.length ? noMatch(search.value, t('books'), () => { search.value = ''; search.dispatchEvent(new Event('input')); })
-        : emptyState(t('No books yet. Scan the barcode on the back of a book to add it.'), t('Scan a book'), () => go('#/')));
+        : emptyState(t('No books yet. Scan the barcode on the back of a book to add it.'), t('Scan a book'), () => go('#/'),
+          __PUBLIC__ ? h('button', { class: 'link', onclick: (e: Event) => void tryExamples(e.currentTarget as HTMLButtonElement) }, t('Try an example')) : null));
     }
     search.addEventListener('input', () => {
       filter();
@@ -316,7 +328,9 @@ export async function libraryScreen(root: HTMLElement, isbn?: string, view: 'lib
     }
     return h('div', { class: 'book-list' },
       pinnedHeader(t('Library'), meta),
-      h('main', {}, list, empty, online.box),
+      h('main', {}, books.some((b) => b.example) ? h('div', { class: 'example-note' },
+        h('p', {}, t('Example books included')),
+        h('button', { class: 'link', onclick: () => void dropExamples() }, t('Remove examples'))) : null, list, empty, online.box),
       navPill('library'),
       h('div', { class: 'search-dock' }, h('div', { class: 'book-search' }, search)));
   }
@@ -368,8 +382,8 @@ function coverOrBlank(b: Book): HTMLElement {
   return img;
 }
 
-function emptyState(text: string, action: string, run: () => void) {
-  return h('div', { class: 'empty' }, h('p', {}, text), h('button', { onclick: run }, action));
+function emptyState(text: string, action: string, run: () => void, more: HTMLElement | null = null) {
+  return h('div', { class: 'empty' }, h('p', {}, text), h('button', { onclick: run }, action), more);
 }
 function noMatch(query: string, what: string, clear: () => void) {
   return emptyState(t('No {what} match “{query}”.', { what, query: query.trim() }), t('Clear search'), clear);
@@ -419,7 +433,7 @@ async function bookScreen(root: HTMLElement, isbn: string): Promise<() => void> 
   }
   renderQuotes(ps);
   const redraw = () => void passagesOf(isbn).then(renderQuotes);
-  const facts = [[t('ISBN'), b.isbn13]];
+  const facts = b.example ? [] : [[t('ISBN'), b.isbn13]];
   if (b.publisher) facts.push([t('Publisher'), b.publisher]);
   if (b.pageCount) facts.push([t('Pages'), String(b.pageCount)]);
   if (b.format) facts.push([t('Binding'), b.format === 'hardcover' ? t('Hardcover') : t('Paperback')]);
@@ -465,7 +479,7 @@ function quoteRow(p: Passage, refresh: () => void) {
       h('blockquote', {}, p.quote),
       h('div', { class: 'note-page' },
         p.colour ? h('span', { class: 'swatch', style: `background:${p.colour.hex}` }) : null,
-        p.page !== null ? t('Page {p}', { p: String(p.page) }) : t('No page number'),
+        p.page !== null ? t('Page {p}', { p: String(p.page) }) : p.example ?? t('No page number'),
         p.favorite ? h('span', { class: 'note-heart', role: 'img', 'aria-label': t('Favorite') }, '♥') : null,
         __PUBLIC__ || p.exported ? null : h('span', { class: 'badge' }, t('new')))));
   return row;

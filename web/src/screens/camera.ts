@@ -196,13 +196,13 @@ export async function cameraScreen(root: HTMLElement, sample?: PreviewSample): P
     for (const isbn of recentIsbns()) {
       if (isbn === current?.isbn13 || others.length >= 5) continue;
       const b = await getBook(isbn);
-      if (b) others.push(b);
+      if (b && !b.example) others.push(b);
     }
-    for (const b of await allBooks()) {
+    const mine = (await allBooks()).filter((b) => !b.example);
+    for (const b of mine) {
       if (others.length >= 5) break;
       if (b.isbn13 !== current?.isbn13 && !others.some((item) => item.isbn13 === b.isbn13)) others.push(b);
     }
-    const mine = await allBooks();
     if (stopped || book !== current) return;
     const row = (b: Book, here: boolean) => h('button', { class: 'book-pick' + (here ? ' here' : ''), 'aria-current': here ? 'true' : undefined,
       onclick: () => { closeSheet(); if (!here) switchTo(b, current); } },

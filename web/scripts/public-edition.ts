@@ -85,7 +85,7 @@ export function publicEdition(): Plugin {
       this.emitFile({ type: 'asset', fileName: 'credits.html', source: credits });
       this.emitFile({ type: 'asset', fileName: 'third-party-notices.txt', source: notices() });
       // At install: the app itself. Chinese fonts and the text reader are fetched when first used, then kept.
-      const files = Object.keys(bundle).filter((f) => !f.endsWith('.map') && !f.includes('noto-') && f !== 'precache.json');
+      const files = Object.keys(bundle).filter((f) => !f.endsWith('.map') && !f.includes('noto-') && !/(prince|meditations|walden)-/.test(f) && f !== 'precache.json');
       this.emitFile({ type: 'asset', fileName: 'precache.json', source: JSON.stringify([...files, 'privacy.html', 'credits.html', 'zxing/zxing_reader.wasm']) });
     },
   };

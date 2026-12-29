@@ -4,6 +4,7 @@
 import { zipSync, strToU8 } from 'fflate';
 import { db, type Book, type Passage } from './db';
 import { addBackup } from './backup';
+import { ownData } from './example-books';
 
 /** Local wall-clock date/time (the phone's own time zone, not UTC). */
 export function localStamp(iso: string | Date = new Date()) {
@@ -43,8 +44,7 @@ export function bookRecord(b: Book) {
 
 export async function buildExport(): Promise<File | null> {
   const d = await db();
-  const books = await d.getAll('books');
-  const passages = await d.getAll('passages');
+  const { books, passages } = ownData(await d.getAll('books'), await d.getAll('passages'));
 
   if (!passages.length && !books.length) return null;
   const byIsbn = new Map(books.map((b) => [b.isbn13, b]));

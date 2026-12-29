@@ -179,6 +179,10 @@ input, textarea, select { font-size: max(var(--text-body), 1em); } /* under 16px
 .empty { max-width: 32ch; margin: 48px auto; text-align: center; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
 .empty p { margin: 0 0 16px; }
 .empty button { color: var(--ink); }
+.empty .link { display: block; margin: 8px auto 0; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
+.example-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin: 0 0 8px; font-size: var(--text-small); color: var(--muted); }
+.example-note p { margin: 0; }
+.example-note .link { min-height: 44px; padding: 8px 0; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
 .toast { position: fixed; z-index: 50; left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 150px); width: fit-content; max-width: min(calc(100% - 32px), 480px); margin-inline: auto;
   display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: var(--radius-sheet); background: var(--dark-surface); color: var(--white); text-align: center;

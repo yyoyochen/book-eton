@@ -141,6 +141,37 @@ async function step(id, what, run) {
 const hasPhoto = existsSync(PHOTO);
 const screens = [['camera', '#/'], ['library', '#/library'], ['book', `#/library/${ISBN}`], ['quotes', '#/quotes'], ['settings', '#/settings']];
 
+// ---- the examples, as a new visitor
+await step('S15', 'examples', async () => {
+  const fresh = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, acceptDownloads: true });
+  const p = await fresh.newPage(); p.setDefaultTimeout(10000);
+  p.on('pageerror', (e) => errors.push(String(e)));
+  await p.goto(ORIGIN + '/#/library');
+  const button = (name) => p.getByRole('button', { name, exact: true });
+  await button('Try an example').waitFor(); await p.screenshot({ path: `${OUT}example-start.png` });
+  await button('Try an example').click(); await p.locator('.books img').nth(2).waitFor(); await p.waitForTimeout(500);
+  check('S15', 'three books with covers', (await p.locator('.books img').evaluateAll((x) => x.filter((i) => i.naturalWidth > 1).length)) === 3);
+  await p.screenshot({ path: `${OUT}example-library.png` });
+  await p.evaluate(axe);
+  const bad = await p.evaluate(async () => (await window.axe.run(document)).violations.filter((v) => /serious|critical/.test(v.impact)).map((v) => v.id + ' ' + v.nodes[0].target));
+  check('S11', 'library with examples', !bad.length, bad.join('; '));
+  await p.locator('.book-row').first().click(); await p.locator('.book-note').first().waitFor(); await p.waitForTimeout(900);
+  check('S15', 'a quote says its chapter', (await p.innerText('body')).includes('Chapter VI'));
+  await p.screenshot({ path: `${OUT}example-book.png` });
+  await p.evaluate(() => { location.hash = '#/library/example-meditations'; }); await p.waitForTimeout(1200);
+  await p.locator('.book-note').first().scrollIntoViewIfNeeded(); await p.evaluate(() => scrollTo(0, 420)); await p.waitForTimeout(300);
+  await p.screenshot({ path: `${OUT}example-meditations.png` });
+  await p.evaluate(() => { location.hash = '#/settings'; });
+  let saved = false; p.on('download', () => { saved = true; });
+  await button('Export everything').click(); await p.waitForTimeout(1200);
+  check('S15', 'examples alone make no backup', !saved);
+  await p.evaluate(() => { location.hash = '#/library'; });
+  await button('Remove examples').click(); await button('Try an example').waitFor();
+  check('S15', 'removed in one tap', (await p.locator('.book-row').count()) === 0);
+  await fresh.close();
+  check('S15', 'no errors', !errors.length, errors.join('; '));
+});
+
 await step('S3', 'first visit', async () => {
   await page.goto(ORIGIN + '/');
   await page.locator('.camera').waitFor();

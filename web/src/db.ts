@@ -22,6 +22,7 @@ export interface Book {
   exported: boolean;           // the Mac has it (zip export or sync)
   shelfId?: string;            // the shelf's own id, once the Mac has it
   dims?: { height: number; width: number; thickness: number };
+  example?: true;              // one of the built-in examples (examples.ts): not the reader's own
   color?: string;              // average cover colour (#rrggbb), read once from the cover image, for the colour sort
 }
 
@@ -38,6 +39,7 @@ export interface Passage {
   confidence: number;
   rationale: string;
   photoId: string;
+  example?: string;            // an example quote, and where in the book it is: "Chapter VI"
   spot?: [number, number, number, number];   // where it is on the page photo (fractions); stays on the phone
   savedAt: string;
   exported: boolean;

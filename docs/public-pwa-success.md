@@ -23,6 +23,7 @@ Run the checks: `cd web && npm run build:public && npm run check:public`
 | S12 | Installable | Manifest has name, short name, start URL, scope, standalone display, 192, 512 and maskable icons; service worker takes control |
 | S13 | Light first visit | Files downloaded by the service worker at install total 3 MB or less |
 | S14 | The owner loses nothing | Existing tests pass; `npm run build` succeeds |
+| S15 | A new visitor can try examples | Three public-domain books load from the empty Library, each quote names its chapter, they stay out of backups, and one tap removes them |
 
 ## Reported, not pass/fail (owner sets the bar)
 
