@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Eton moods · Bookish</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#191918;font:14px/1.4 Inter,system-ui,sans-serif}
+main{width:min(96%,1000px);margin:20px auto}h1{font:normal 30px Georgia,serif;margin:0 0 12px}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{background:#dae9ff;border-radius:16px;padding:8px;text-align:center}
+.tile .eton-slot{--eton-size:150px;height:150px;width:100%}
+.tile .small{display:flex;justify-content:center}.tile .small .eton-slot{--eton-size:60px;height:60px;width:60px}
+</style></head><body><main><h1>Eton moods</h1><div id="grid"></div></main>
+<script type="module" src="./src/eton-moods-preview.ts"></script></body></html>

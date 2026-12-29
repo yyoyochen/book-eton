@@ -1,0 +1,101 @@
+/* Review flow: photos waiting, one photo's quotes, the finish. Bar on top, one set of actions at the bottom, no nav bar. */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.page-review { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: var(--paper); }
+.page-review .bar { position: static; flex: none; border: 0; gap: 4px; padding: calc(env(safe-area-inset-top) + 8px) 8px 8px; }
+.page-review .bar .round { border-color: transparent; background: none; }
+.page-review .bar-title { align-items: center; text-align: center; }
+.page-review .bar-title h1 { max-width: 100%; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-body); font-weight: 600; line-height: 1.3; }
+.page-review .bar-title > span { font-size: var(--text-small); }
+.bar-balance { flex: none; width: 44px; }
+
+/* The page number reads as text; the dashes say it can be typed over. The tap area is taller than the line. */
+.page-review .page-field { position: relative; gap: 5px; font-size: var(--text-body); line-height: 20px; cursor: text; }
+.page-review .page-field::after { content: ""; position: absolute; inset: -14px -24px -10px; }
+.page-review .page-input { position: relative; z-index: 1; min-height: 0; height: 44px; margin: -12px 0; padding: 0; border: 0; border-radius: 0; background: repeating-linear-gradient(90deg, var(--muted) 0 3px, transparent 3px 5px) 0 calc(50% + 11px) / 100% 1px no-repeat; color: var(--ink); font-size: 16px; line-height: 20px; }
+.page-review .page-input:focus-visible { outline: 0; box-shadow: none; background-image: linear-gradient(var(--ink), var(--ink)); background-size: 100% 2px; }
+.page-review .page-input::placeholder { color: var(--muted); opacity: 1; }
+[data-mode="reading"] .page-field { visibility: hidden; }
+
+.page-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.page-review .pic-wrap { position: relative; flex: 0 0 32dvh; border-radius: 0; background: var(--paper); }
+.page-review[data-mode="quote"] .pic-wrap { background: var(--dark-surface); }
+.page-review .pic-wrap { touch-action: none; }
+.page-review .page-pic { position: absolute; left: 0; top: 0; transform-origin: 0 0; cursor: grab; }
+.page-review .page-pic.glide { transition: transform 320ms cubic-bezier(.3, .8, .3, 1); }
+.page-review[data-mode="page"] .pic-wrap { flex: 1; }
+.page-review[data-mode="page"] .page-pic { cursor: crosshair; }
+.page-review[data-mode="page"] .quote-area { display: none; }
+.page-review[data-mode="reading"] .pic-wrap { flex: 1 1 70%; }
+.page-review[data-mode="reading"] .quote-area { flex: 0 0 auto; }
+.whole-page { position: absolute; left: 4px; bottom: 2px; border: solid transparent; border-width: 6px 4px; padding: 0 14px; background: rgb(0 0 0 / .86) padding-box; color: var(--white); font-size: var(--text-small); }
+
+.quote-area { position: relative; flex: 1; min-height: 0; display: flex; }
+.quote-scroll { flex: 1; min-width: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px 40px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 40px), transparent); }
+.quote-text { margin: 0; max-width: 62ch; font-family: var(--font-passage); font-size: var(--type-passage); line-height: 1.7; color: var(--muted); overflow-wrap: anywhere; }
+.quote-mark { padding: .16em 0; border-radius: 4px; color: var(--ink); background: color-mix(in oklab, var(--flag) 46%, var(--paper)); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+:root[data-theme="dark"] .quote-mark { background: color-mix(in oklab, var(--flag) 34%, var(--paper)); }
+/* where the quote starts and ends, drawn like text-selection handles */
+.quote-text .first, .quote-text .last { white-space: nowrap; }
+.quote-text .first::before { margin-left: -4px !important; margin-right: 2px !important; }
+.quote-text .first::before, .quote-text .last::after { content: ""; display: inline-block; width: 2px; height: 1.35em; margin: -.2em -1px; vertical-align: -.35em; background: var(--ink); border-radius: 2px; }
+.quote-text .w { cursor: pointer; }
+.quote-text .w.low { text-decoration: underline dotted var(--warn) 2px; text-underline-offset: 4px; }
+.quote-empty { max-width: 34ch; margin: 24px auto; text-align: center; line-height: 1.5; color: var(--muted); }
+.quote-scroll:has(.editor) { padding: 12px 16px; mask-image: none; -webkit-mask-image: none; display: flex; }
+.page-review .editor { flex: 1; margin: 0; resize: none; line-height: 1.6; background: var(--card); border-color: var(--ink); outline: 0; box-shadow: none; }
+
+/* Sticky flags on the page's right edge, one per quote; the one being read sticks out further. */
+.flag-rail { flex: none; width: 48px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; padding: 18px 0 12px; overflow-y: auto; scrollbar-width: none; }
+.flag-tab { flex: none; width: 48px; min-height: 44px; display: grid; place-items: center; padding: 0 0 0 12px; border: 0; border-radius: 0; background: none; position: relative; z-index: 0; font-weight: 600; color: #1d1b18; }
+.flag-tab::before { content: ""; position: absolute; z-index: -1; inset: 2px 0 2px 14px; border-radius: 6px 0 0 6px; background: color-mix(in oklab, var(--flag) 62%, var(--paper)); transition: inset 180ms ease-out; }
+.flag-tab[aria-current]::before { inset: 2px 0 2px 2px; background: var(--flag); }
+.flag-tab[aria-current] { padding-left: 2px; }
+.flag-tab.by-hand[aria-current] { color: var(--white); }
+.flag-tab .icon { width: 18px; height: 18px; }
+:root[data-theme="dark"] .flag-tab:not([aria-current]) { color: var(--ink); }
+:root[data-theme="dark"] .flag-tab:not([aria-current])::before { background: color-mix(in oklab, var(--flag) 40%, var(--paper)); }
+
+.review-actions { flex: none; padding: 6px 16px calc(env(safe-area-inset-bottom) + 16px); }
+.review-hint { margin: 0 0 10px; text-align: center; font-size: var(--text-small); line-height: 1.4; color: var(--muted); }
+.review-hint .link { min-height: 0; padding: 12px 4px; margin: -12px 0; font-size: inherit; }
+.review-buttons { display: flex; gap: 8px; max-width: 480px; margin: 0 auto; }
+.review-buttons button { min-height: 52px; padding-inline: 16px; font-weight: 600; white-space: nowrap; }
+.review-buttons .review-remove { border-color: transparent; background: none; color: var(--warn); padding-inline: 10px; }
+.review-buttons .review-main { flex: 1; min-width: 0; padding-inline: 8px; white-space: normal; line-height: 1.2; }
+.review-second:has(+ .review-main[hidden]) { flex: 1; }
+
+.review-menu { position: fixed; inset: calc(env(safe-area-inset-top) + 58px) 12px auto auto; min-width: 200px; margin: 0; padding: 6px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--card); color: var(--ink); box-shadow: 0 12px 32px #0003; }
+.review-menu:popover-open { display: grid; }
+.review-menu button { border: 0; border-radius: var(--radius-control); background: none; text-align: left; }
+.review-menu .danger { color: var(--warn); }
+
+.reading { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 10px 0 24px; }
+.reading .spinner { width: 22px; height: 22px; margin: 0; border-width: 3px; }
+.reading .progress { margin: 0; }
+.page-review ~ .toast, .toast:has(~ .page-review) { bottom: 150px; }
+
+/* Photos waiting */
+.queue-body, .complete-body { flex: 1; min-height: 0; overflow-y: auto; width: 100%; max-width: 720px; margin: 0 auto; padding: 8px 20px 40px; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent); }
+.queue-body h2, .complete-body h2 { margin: 12px 0 10px; font-size: var(--text-body); font-weight: 600; }
+.queue-grid { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 14px; }
+.queue-photo { display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; overflow: hidden; border-radius: var(--radius-control); background: var(--line); }
+.queue-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.queue-caption { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: var(--text-small); color: var(--muted); }
+.queue-remove { border: 0; background: none; margin-right: -12px; }
+.queue-remove .icon { width: 18px; height: 18px; }
+.queue-none { max-width: 32ch; margin: 28dvh auto 0; text-align: center; line-height: 1.5; color: var(--muted); }
+
+/* Finished */
+.complete-body { padding-top: calc(env(safe-area-inset-top) + 48px); }
+.complete-body h1 { margin: 0 0 20px; font-size: var(--text-display); line-height: 1.15; letter-spacing: -.02em; }
+.complete-list { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 20px; }
+.complete-list li { position: relative; padding-left: 18px; font-size: var(--text-small); }
+.complete-list li::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 6px; border-radius: 2px; background: var(--flag); }
+.complete-quote { margin: 0 0 6px; font-family: var(--font-quote); font-size: var(--type-quote); line-height: var(--leading-quote); }
+
+.keyboard .page-review { height: var(--app-h, 100dvh); }
+.keyboard .page-review .pic-wrap, .keyboard .page-review .review-hint { display: none; }
+.keyboard .page-review .review-actions { padding-bottom: 8px; }
+@media (prefers-reduced-motion: reduce) { .page-review .page-pic.glide, .flag-tab::before { transition: none; } }
+@media (max-height: 700px) { .page-review .pic-wrap { flex-basis: 25dvh; } .quote-scroll { padding-top: 12px; padding-bottom: 24px; } }

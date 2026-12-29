@@ -1,0 +1,31 @@
+body { background: var(--paper); color: var(--ink); }
+#preview { max-width: 1240px; margin: auto; padding: 28px 24px 64px; }
+.preview-header { max-width: 620px; margin-bottom: 26px; }
+.preview-header a { color: var(--muted); font-size: 14px; text-decoration: none; }
+.preview-header h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.1; letter-spacing: -.04em; margin: 28px 0 8px; }
+.preview-header p { color: var(--muted); margin: 0; line-height: 1.5; }
+.preview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.preview-option { background: var(--card); border-radius: 18px; padding: 20px; min-width: 0; }
+.preview-option h2 { font-size: 18px; margin: 0; }
+.preview-option .book-stage { --height: clamp(180px, 20vw, 240px); --cover-color: #465b51; --width-ratio: .67; --depth-ratio: .14; }
+.preview-cover-title { display: grid; gap: 50px; color: #ece4cf; font: 30px/1.1 Georgia, serif; text-align: center; }
+.preview-cover-title small { font: 12px var(--font-ui); }
+.preview-option .book-paper-front, .preview-option .book-paper-back {
+  background: linear-gradient(90deg, #47361f52, #0000 12%), var(--preview-print) center / 100% 100% no-repeat, var(--paper-face);
+}
+.preview-option .book-leaf-strip::before, .preview-option .book-leaf-strip::after {
+  background: var(--gutter-shade, none),
+    var(--preview-print) var(--title-offset) 0 / calc(var(--page-strips) * 100%) 100% no-repeat,
+    var(--paper-face);
+}
+.preview-actions { display: flex; gap: 8px; justify-content: center; margin-bottom: 20px; }
+.preview-actions button { border-radius: 999px; font-size: 14px; min-height: 42px; background: var(--paper); }
+.preview-slider { display: grid; gap: 3px; margin-top: 15px; font-size: 13px; color: var(--muted); }
+.preview-slider span { display: flex; justify-content: space-between; }
+.preview-slider output { font-variant-numeric: tabular-nums; color: var(--ink); }
+.preview-slider input { margin: 0; padding: 0; border: 0; min-height: 32px; accent-color: var(--ink); background: transparent; }
+@media (max-width: 760px) {
+  #preview { padding: 22px 16px 48px; }
+  .preview-grid { grid-template-columns: 1fr; }
+  .preview-option .book-stage { --height: clamp(195px, 56vw, 250px); }
+}

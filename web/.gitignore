@@ -1,0 +1,6 @@
+node_modules/
+dist/
+testdata/private/
+public/tess/
+public/zxing/
+dist-public/

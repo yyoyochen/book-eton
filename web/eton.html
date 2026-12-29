@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meet Eton · Bookish</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#191918;font:16px/1.45 Inter,system-ui,sans-serif}
+main{width:min(94%,720px);margin:4vh auto;padding:0 12px}
+header,footer,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font:normal clamp(36px,7vw,60px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:0}p{margin:12px 0 24px}
+.stage{background:#dae9ff;min-height:clamp(230px,36vh,370px);border-radius:24px;position:relative;overflow:hidden;display:grid;place-items:center}
+.eton-slot{width:100%;height:100%;--eton-size:clamp(140px,34vw,220px);--eton-text:16px}
+button,select{font:inherit;color:inherit;border:1px solid #0002;background:transparent;border-radius:24px;padding:10px 14px;cursor:pointer}
+#acts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0}#acts button{background:#dae9ff;border:0;font-weight:600}#moods{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0}
+button[aria-pressed=true]{background:#191918;color:white}
+.controls{border-top:1px solid #0002;padding-top:15px;justify-content:start}label{display:grid;gap:5px;font-size:14px}
+footer{margin-top:24px;font-size:14px}footer button{background:#ffcfdf;border:0}
+@media(max-width:460px){button,select{padding:10px;font-size:14px}.controls{gap:6px}main{margin:18px auto}}
+</style></head><body><main>
+<header><h1>Meet Eton</h1><select aria-label="Dialogue language" id="language"><option>English</option><option>繁體中文</option></select></header>
+<p>Tap to say hi. Stroke gently to pet him. Swipe quickly to spin him.</p>
+<div class="stage"><div class="eton-slot"></div></div>
+<div id="acts" role="group" aria-label="Animations"></div>
+<div id="moods"></div>
+<div class="controls"><label>Time of day<select id="time"><option>Morning</option><option selected>Afternoon</option><option>Night</option><option>After midnight</option></select></label>
+<label>Familiarity<select id="level"><option>Just met</option><option>Getting comfortable</option><option>Familiar</option><option>Old friends</option></select></label></div>
+<footer><button id="flap">Flap wings</button><button id="greet">Say hello</button></footer>
+</main><script type="module" src="./src/eton-play.ts"></script></body></html>

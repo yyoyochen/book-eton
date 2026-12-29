@@ -1,0 +1,12 @@
+{
+  "contentStyle": 1,
+  "wingSpan": 0.96,
+  "wingSwing": 0.58,
+  "wingFarScale": 0.92,
+  "wingFarOutX": 10.5,
+  "wingFarOutUp": -4,
+  "wingNearWidth": 1.14,
+  "wingHingeRise": 10,
+  "wingFarTurn": 15.5,
+  "spinWingFlare": 9
+}

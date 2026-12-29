@@ -1,0 +1,21 @@
+{
+  "Take a photo of a page with quotes to save": "Take a photo of a page to save quotes",
+  "1 flag": "1 tab",
+  "{n} flags": "{n} tabs",
+  "Tap the book to continue, or scan another": "Still on this book? Tap it to continue, or scan another",
+  "Looking up the book…": "Finding your book…",
+  "Not a book barcode": "That doesn’t look like a book barcode",
+  "Already on your shelf": "This book is already in your library",
+  "Added to your shelf": "Added to your library",
+  "Book chosen": "Book selected",
+  "Saving to {title}": "Now scanning {title}",
+  "Review {n}": "Review {n} photos",
+  "Review one photo": "Review 1 photo",
+  "Couldn’t keep this photo. Please try again.": "Couldn’t save this photo. Try again.",
+  "No saved quotes from this book yet.": "No saved quotes from this book yet",
+  "Couldn’t read this photo.": "Couldn’t open this photo. Try another.",
+  "Couldn’t look up this book.": "Couldn’t look up this book. Try again.",
+  "This book isn’t in the online catalogues. Type it in once:": "Couldn’t find this book? Add its details.",
+  "Camera blocked. Allow camera access for this site, or use a photo.": "Allow camera access, or choose a photo instead.",
+  "Camera not available. Use a photo instead.": "Can’t open the camera. Choose a photo instead."
+}

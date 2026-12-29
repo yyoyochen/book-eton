@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design studio · book-scan</title>
+  <link rel="icon" href="./favicon.svg">
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><img src="./favicon.svg" width="38" height="38" alt=""><span>book-scan</span></div>
+    <span id="build-version"></span>
+  </header>
+  <main class="studio">
+    <div class="intro">
+      <div><h1>Design studio</h1><p>Edit the visual system and see how it looks in the app.</p></div>
+      <a class="quiet-button" href="./">Open book-scan</a>
+    </div>
+    <nav class="sections" aria-label="Design system">
+      <a href="#colors">Colors</a>
+      <a href="#typography">Typography</a>
+      <a href="#components">Components</a>
+      <a href="#icons">Icons</a>
+      <a href="#logo">App logo</a>
+      <a href="#motion">Motion</a>
+    </nav>
+    <section id="theme-workspace" class="workbench" aria-label="Theme editor">
+      <div class="inspector">
+        <div id="controls"></div>
+        <footer class="editor-footer">
+          <div class="actions">
+            <button class="primary-button" id="export-css" type="button" disabled>Download CSS</button>
+            <button class="quiet-button" id="reset-theme" type="button" disabled>Reset section</button>
+          </div>
+          <button class="quiet-button mobile-preview" id="jump-preview" type="button">See live preview</button>
+          <p id="theme-status" role="status">Theme and logo drafts are saved in this browser. Downloads are for applying to the app source.</p>
+        </footer>
+      </div>
+      <section class="stage" aria-labelledby="preview-heading">
+        <div class="stage-heading">
+          <h2 id="preview-heading">Live app preview</h2>
+          <div class="preview-modes" role="group" aria-label="Preview screen">
+            <button type="button" data-screen="review" aria-pressed="true">Review</button>
+            <button type="button" data-screen="camera" aria-pressed="false">Camera</button>
+            <button type="button" data-screen="library" aria-pressed="false">Library</button>
+            <button type="button" data-screen="tabs" aria-pressed="false">Quotes</button>
+            <button type="button" data-screen="settings" aria-pressed="false">Settings</button>
+          </div>
+        </div>
+        <section class="font-specimen" id="font-specimen" aria-label="Bilingual font preview" hidden>
+          <div><h3>Interface</h3><p>Page 42 · Saved</p><p lang="zh-Hant-TW">第 42 頁 · 已儲存</p></div>
+          <div><h3>Review</h3><p>A flag marks where a thought begins.</p><p lang="zh-Hant-TW">一枚書籤標記了思緒的起點。</p></div>
+          <div><h3>Saved text</h3><p>When we return, we can start again.</p><p lang="zh-Hant-TW">每次回到這一頁，都能重新開始。</p></div>
+        </section>
+        <div class="phone"><iframe id="app-preview" title="book-scan live app preview"></iframe></div>
+        <p class="stage-note">Runs book-scan with a sample book and page in a separate library.</p>
+      </section>
+    </section>
+    <section id="icons-workspace" class="dedicated" aria-labelledby="icons-heading" hidden>
+      <header class="section-heading">
+        <div><h2 id="icons-heading">In-app icons</h2><p>Edit the glyphs and save changes directly to the app.</p></div>
+        <a class="quiet-button" href="./icon-system.html">Open standalone editor</a>
+      </header>
+      <iframe title="book-scan icon editor" id="icon-frame" data-src="./icon-system.html"></iframe>
+    </section>
+    <section id="logo-workspace" class="workbench" aria-labelledby="logo-heading" hidden>
+      <div class="inspector">
+        <div id="logo-controls">
+          <h2 id="logo-heading">App logo</h2>
+          <p class="section-intro">Adjust the existing logo for browser tabs and the home screen.</p>
+          <div id="logo-fields"></div>
+        </div>
+        <footer class="editor-footer">
+          <label class="export-format">Export format
+            <select id="logo-format">
+              <option value="svg">SVG favicon</option>
+              <option value="32">32 px PNG favicon</option>
+              <option value="180">180 px PNG Apple touch icon</option>
+              <option value="192">192 px PNG install icon</option>
+              <option value="512">512 px PNG install icon</option>
+              <option value="maskable">512 px maskable PNG</option>
+            </select>
+          </label>
+          <div class="actions">
+            <button type="button" id="export-logo" class="primary-button" disabled>Download logo</button>
+            <button type="button" id="reset-logo" class="quiet-button" disabled>Reset logo</button>
+          </div>
+          <p id="logo-status" role="status">Loading logo…</p>
+        </footer>
+      </div>
+      <section class="stage logo-stage" aria-labelledby="logo-preview-heading">
+        <div class="stage-heading"><h2 id="logo-preview-heading">Logo previews</h2></div>
+        <div class="logo-hero">
+          <figure><img alt="Draft app logo" data-logo="regular"><figcaption>App tile</figcaption></figure>
+          <figure><div class="mask-preview"><img alt="Draft maskable app logo" data-logo="maskable"><span aria-hidden="true"></span></div><figcaption>Maskable safe area</figcaption></figure>
+        </div>
+        <div class="logo-small">
+          <div class="browser-tab"><img alt="" data-logo="regular" width="16" height="16">book-scan</div>
+          <p>Browser tab at 16 px</p>
+        </div>
+        <div class="installed" id="installed-icons">
+          <h3>Shipped assets</h3>
+          <div>
+            <figure><img src="./favicon.svg" alt="" width="40" height="40"><figcaption>SVG</figcaption></figure>
+            <figure><img src="./favicon-32.png" alt="" width="40" height="40"><figcaption>32 px</figcaption></figure>
+            <figure><img src="./apple-touch-icon-180.png" alt="" width="40" height="40"><figcaption>Apple</figcaption></figure>
+            <figure><img src="./icon-192.png" alt="" width="40" height="40"><figcaption>192 px</figcaption></figure>
+            <figure><img src="./icon-512.png" alt="" width="40" height="40"><figcaption>512 px</figcaption></figure>
+            <figure><img src="./icon-maskable-512.png" alt="" width="40" height="40"><figcaption>Maskable</figcaption></figure>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script type="module" src="/src/design-studio/main.ts"></script>
+</body>
+</html>

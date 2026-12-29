@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Eton content eyes · Bookish</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#191918;font:14px/1.4 "Inter","Noto Sans TC Variable","PingFang TC",system-ui,sans-serif}
+main{width:min(96%,900px);margin:20px auto}h1{font:600 28px "Inter","Noto Sans TC Variable",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 4px}p{margin:0 0 14px;color:#555}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{background:#dae9ff;border-radius:18px;padding:10px 6px 12px;text-align:center}
+.tile .eton-slot{--eton-size:200px;height:200px;width:100%}
+.tile .small{display:flex;justify-content:center}.tile .small .eton-slot{--eton-size:60px;height:60px;width:60px}
+.tile b{display:block;margin-top:4px}.tile span{display:block;font-size:12px;color:#444}
+button{font:inherit;padding:6px 14px;border-radius:999px;border:1px solid #191918;background:#fff;cursor:pointer;margin-top:8px}
+</style></head><body><main><h1>Content eyes: options</h1><p>Real Eton in the Content mood, big and at 60 px. The first tile is what he has today. Press Nuzzle to play the pet reaction.</p><p><button id="all" type="button">Nuzzle all three</button></p><div id="grid"></div></main>
+<script type="module" src="./src/eton-content-preview.ts"></script></body></html>

@@ -1,0 +1,12 @@
+phase0/photos/
+phase0/out/
+__pycache__/
+
+.backup-*/
+.DS_Store
+phase0/labels.json
+testdata/private/
+
+# Local wiki renders and transcript index
+docs/rendered/local/
+TRANSCRIPT.md

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Eton sleeping Zs · Bookish</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#191918;font:14px/1.4 "Inter","Noto Sans TC Variable","PingFang TC",system-ui,sans-serif}
+main{width:min(96%,1000px);margin:20px auto}h1{font:600 28px "Inter",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.tile{background:#dae9ff;border-radius:18px;padding:10px 6px 12px;text-align:center}
+.tile .eton-slot{--eton-size:170px;height:190px;width:100%}
+.tile .small{display:flex;justify-content:center;height:70px}.tile .small .eton-slot{--eton-size:60px;height:60px;width:60px}
+.tile b{display:block;margin-top:2px}.tile span{display:block;font-size:12px;color:#444;padding:0 6px}
+@media(max-width:760px){#grid{grid-template-columns:repeat(2,1fr)}}
+
+/* Each variant overrides the app's z z z animation for its own tile. */
+.tile .eton-zzz path{animation-duration:2.4s}
+/* One at a time: each z is fully gone before the next appears */
+.tile.v2 .eton-zzz path{animation-duration:3.6s}
+.tile.v2 .eton-zzz path:nth-child(1){animation-name:s1}.tile.v2 .eton-zzz path:nth-child(2){animation-name:s2}.tile.v2 .eton-zzz path:nth-child(3){animation-name:s3}
+@keyframes s1{0%{opacity:0;transform:scale(.7)}8%,22%{opacity:1;transform:scale(1)}30%,100%{opacity:0;transform:scale(1)}}
+@keyframes s2{0%,33%{opacity:0;transform:scale(.7)}41%,55%{opacity:1;transform:scale(1)}63%,100%{opacity:0;transform:scale(1)}}
+@keyframes s3{0%,66%{opacity:0;transform:scale(.7)}74%,88%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}
+/* Floating up: same stagger, each z rises a little as it fades */
+.tile.v3 .eton-zzz path{animation-duration:2.8s}
+.tile.v3 .eton-zzz path:nth-child(1){animation-name:f1}.tile.v3 .eton-zzz path:nth-child(2){animation-name:f2}.tile.v3 .eton-zzz path:nth-child(3){animation-name:f3}
+@keyframes f1{0%{opacity:0;transform:translate(0,5px) scale(.7)}18%,50%{opacity:1;transform:translate(0,0) scale(1)}78%,100%{opacity:0;transform:translate(2px,-6px) scale(1)}}
+@keyframes f2{0%,14%{opacity:0;transform:translate(0,5px) scale(.7)}32%,58%{opacity:1;transform:translate(0,0) scale(1)}86%,100%{opacity:0;transform:translate(2px,-6px) scale(1)}}
+@keyframes f3{0%,28%{opacity:0;transform:translate(0,5px) scale(.7)}46%,66%{opacity:1;transform:translate(0,0) scale(1)}94%,100%{opacity:0;transform:translate(2px,-6px) scale(1)}}
+/* One growing z */
+.tile.v4 .eton-zzz path{animation-name:g1;animation-duration:2.2s;transform-origin:center}
+@keyframes g1{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(.9)}60%{opacity:1;transform:scale(1.25)}100%{opacity:0;transform:scale(1.35)}}
+/* Two zs */
+.tile.v5 .eton-zzz path{animation-duration:2.4s}
+.tile.v5 .eton-zzz path:nth-child(1){animation-name:eton-z1}.tile.v5 .eton-zzz path:nth-child(2){animation-name:eton-z3}
+/* Tilted: same as now, each z leans */
+.tile.v6 .eton-zzz path{transform-origin:center}
+/* Extra chubby */
+.tile.v7 .eton-zzz path{stroke-width:3.8}
+/* Stay, then fade together */
+.tile.v8 .eton-zzz path{animation-duration:3.6s}
+.tile.v8 .eton-zzz path:nth-child(1){animation-name:t1}.tile.v8 .eton-zzz path:nth-child(2){animation-name:t2}.tile.v8 .eton-zzz path:nth-child(3){animation-name:t3}
+@keyframes t1{0%{opacity:0;transform:scale(.7)}8%,76%{opacity:1;transform:scale(1)}90%,100%{opacity:0;transform:scale(1)}}
+@keyframes t2{0%,20%{opacity:0;transform:scale(.7)}28%,76%{opacity:1;transform:scale(1)}90%,100%{opacity:0;transform:scale(1)}}
+@keyframes t3{0%,40%{opacity:0;transform:scale(.7)}48%,76%{opacity:1;transform:scale(1)}90%,100%{opacity:0;transform:scale(1)}}
+
+/* Snot bubble: a bubble in world coordinates on the cube, shown while asleep */
+.snot{transform-origin:0 0;transform-box:view-box;opacity:0;transition:opacity .3s}
+button[data-mood="Sleepy"] .snot,button[data-mood="Sleepy"] .rays{opacity:1}
+.sb-breathe .snot{animation:sb-breathe 3.8s ease-in-out infinite}
+@keyframes sb-breathe{0%,100%{transform:scale(.12)}45%{transform:scale(1)}56%{transform:scale(1.05)}}
+.sb-pop .snot{animation:sb-pop 4.2s ease-in-out infinite both}
+@keyframes sb-pop{0%{opacity:0;transform:scale(.12)}6%{opacity:1;transform:scale(.15)}62%{opacity:1;transform:scale(1)}65%{opacity:1;transform:scale(1.2)}66%,100%{opacity:0;transform:scale(1.25)}}
+.rays{opacity:0;animation:sb-rays 4.2s ease-out infinite both}
+@keyframes sb-rays{0%,64%{opacity:0;transform:scale(.7)}67%{opacity:1;transform:scale(1)}82%,100%{opacity:0;transform:scale(1.15)}}
+.rays{transform-origin:8px 48px}
+.sb-small .snot{animation:sb-breathe 3.2s ease-in-out infinite}
+</style></head><body><main><h1>Sleeping Zs: options</h1>
+<p>The real Eton asleep, big and at 60 px. The first tile is what he has today.</p>
+<div id="grid"></div></main>
+<script type="module" src="./src/eton-zzz-preview.ts"></script></body></html>

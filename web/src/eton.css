@@ -1,0 +1,71 @@
+.eton-slot {display:flex;align-items:center;justify-content:center;gap:5px;pointer-events:none}
+.eton-slot button {pointer-events:auto;cursor:pointer;box-sizing:border-box;min-width:0;margin:0}
+.eton-slot .eton {position:relative;background:none;border:0;padding:0;width:var(--eton-size,56px);height:var(--eton-size,56px);flex:none;touch-action:pan-y pinch-zoom;user-select:none;-webkit-touch-callout:none;transition:transform .25s ease-out}
+.eton svg {display:block;width:100%;height:100%;overflow:visible}
+.eton .eyes {transform-origin:45px 42px;transition:transform var(--look-out,.85s) cubic-bezier(.3,0,.2,1)}
+.eton.looking-down .eyes {transform:translate(var(--gx,-5px),var(--drop,17px)) scale(1.14,1);transition-duration:var(--look-in,.18s);transition-timing-function:ease-out}
+.eton .body {transform-origin:50px 64px;transition:transform var(--body-out,1s) cubic-bezier(.3,0,.2,1)}
+.eton.looking-down .body {transform-origin:50px 64px;transform:translateY(var(--lean,2.5px)) rotate(var(--tilt,-6deg)) scale(.97);transition-duration:var(--look-in,.18s);transition-timing-function:ease-out}
+.eton .feather {transform-origin:54px 68px;transition:transform .2s}
+@media(prefers-reduced-motion:reduce){.eton-slot .eton,.eton .feather{animation:none;transition:none;transform:none!important}}
+
+.eton:not([data-mood="Neutral"]) .resting {display:none}
+[data-theme="dark"] .eton svg {filter:drop-shadow(0 0 1px #ffffffd9) drop-shadow(0 0 1px #ffffff80)}
+/* The dark ink edge on the flapping wings is for light paper; in dark mode it only shows as a gap. */
+[data-theme="dark"] .eton .feather path, [data-theme="dark"] .eton .far-wing {stroke:none}
+.library-header .eton-slot { transform-origin:center bottom; }
+.library-header .eton-slot[data-sort-motion="open"] {
+  transform:translateY(-16px);
+  animation:eton-sort-hop 440ms both;
+}
+.eton-sort-ticks {position:absolute;inset:0;pointer-events:none;opacity:0;color:var(--ink);overflow:visible}
+.library-header .eton-slot[data-sort-motion="open"] .eton-sort-ticks {animation:eton-sort-ticks 420ms 250ms both}
+@keyframes eton-sort-ticks {
+  0% {opacity:0;transform:scale(.55)}
+  25% {opacity:1;transform:scale(1)}
+  100% {opacity:0;transform:scale(1.25)}
+}
+.library-header .eton-slot[data-sort-motion="return"] {animation:eton-sort-return 2400ms both}
+@keyframes eton-sort-return {
+  0%,48% {transform:translateY(-16px)}
+  55% {transform:translateY(-16px) rotate(7deg)}
+  68% {transform:translateY(-16px) rotate(7deg)}
+  72% {transform:translateY(-12px) scale(1.08,.88)}
+  79% {transform:translate(9px,-27px) scale(.96,1.05)}
+  84% {transform:translate(9px,-8px) scale(1.08,.9)}
+  92% {transform:translate(-2px,-13px) scale(.96,1.05)}
+  97% {transform:translateY(2px) scale(1.06,.92)}
+  100% {transform:none}
+}
+.library-header .eton-slot[data-sort-motion="return"] .eyes {
+  animation:eton-sort-look 2400ms both;
+}
+@keyframes eton-sort-look {
+  0%,48% {transform:none}
+  55%,68% {transform:translate(-7px,9px) scale(.9,.8)}
+  76%,100% {transform:none}
+}
+@keyframes eton-sort-hop {
+  0% { transform:translateY(0) scale(1); }
+  18% { transform:translateY(3px) scale(1.1,.82); }
+  48% { transform:translateY(-22px) scale(.94,1.06); }
+  75% { transform:translateY(-16px) scale(1.04,.95); }
+  100% { transform:translateY(-16px) scale(1); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .library-header .eton-slot[data-sort-motion="open"] { animation:none; }
+  .library-header .eton-slot[data-sort-motion="return"],
+  .library-header .eton-slot[data-sort-motion="return"] .eyes,
+  .library-header .eton-slot[data-sort-motion="open"] .eton-sort-ticks { animation:none; }
+}
+
+/* Sleeping: a snot bubble breathes on the viewer's left. Thin ink outline in light mode, white in dark. */
+.eton .snot {transform-origin:0 0;opacity:0;transition:opacity .3s;animation:eton-breathe 3.8s ease-in-out infinite}
+.eton[data-mood="Sleepy"] .snot {opacity:1}
+.eton .snot-skin {fill:#fff;fill-opacity:.55;stroke:#6f86a3;stroke-width:.3;stroke-linejoin:round}
+.eton .snot-blob {fill:#1a1a18;fill-opacity:.12}
+.eton .snot-shine {fill:#fff}
+[data-theme="dark"] .eton .snot-skin {fill:#fff;fill-opacity:.12;stroke:#fff;stroke-opacity:1}
+[data-theme="dark"] .eton .snot-blob {fill:#fff;fill-opacity:.16}
+@keyframes eton-breathe {0%,100%{transform:scale(.12)}45%{transform:scale(1.4)}56%{transform:scale(1.47)}}
+@media (prefers-reduced-motion: reduce) { .eton .snot {animation:none;transform:scale(1.2)} }

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eton editor · Bookish</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f5;color:#191918;font:14px/1.4 "Inter","Noto Sans TC Variable","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px 14px;padding:12px 22px;background:#faf9f5;border-bottom:1px solid #0002;flex-wrap:wrap}
+header .tools{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+header .tools button{padding:6px 14px}
+h1{font:600 28px/1 "Inter","Noto Sans TC Variable","PingFang TC",system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+#status{color:#555;font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(320px,1fr) minmax(360px,460px);gap:22px;padding:18px 22px 60px;align-items:start}
+.left{position:sticky;top:76px;display:flex;flex-direction:column;gap:12px;height:calc(100vh - 140px);min-height:420px}
+.left>*{flex:none}
+.left>.stage{flex:0 1 340px;min-height:200px}
+.left>.gestures{flex:1 1 0;min-height:90px;overflow:auto}
+.stage{border-radius:24px;min-height:340px;display:grid;place-items:center;background:#dae9ff;transition:background .2s}
+.stage[data-bg=paper]{background:#faf9f5;box-shadow:inset 0 0 0 1px #0002}.stage[data-bg=dark]{background:#191816}
+.stage .eton-slot{width:100%;height:100%;display:flex;align-items:center;justify-content:center;min-height:0}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bar label{font-size:12px;color:#555;margin-right:2px}
+button,select{font:inherit;color:inherit;border:1px solid #0003;background:#fff;border-radius:18px;padding:6px 12px;cursor:pointer}
+button:hover{background:#eef3ff}button[aria-pressed=true]{background:#191918;color:#fff}
+button.primary{background:#191918;color:#fff;border-color:#191918}
+fieldset{border:1px solid #0002;border-radius:16px;margin:0 0 12px;padding:10px 14px 6px;background:#fff}
+legend{font-weight:700;padding:0 6px}legend button{font-size:11px;padding:2px 8px;margin-left:6px}
+.row{display:grid;grid-template-columns:112px 1fr 58px;gap:8px;align-items:center;margin:0 0 7px}
+.row label{font-size:13px}.row output{font-variant-numeric:tabular-nums;text-align:right;font-size:13px}
+.row.changed label::after{content:" •";color:#c4452d}
+input[type=range]{width:100%;accent-color:#191918}
+.row select{grid-column:2/4}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+textarea{width:100%;height:110px;font:12px/1.4 ui-monospace,Menlo,monospace;border:1px solid #0003;border-radius:12px;padding:8px;display:none}
+.gestures h2{font:600 13px "Inter",system-ui,sans-serif;margin:6px 0 4px;color:#555}
+.gestures .g{display:grid;grid-template-columns:150px 1fr auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid #0001;font-size:13px}
+.gestures .g b{font-weight:600}.gestures .g span{color:#555}.gestures .g button{padding:3px 12px;font-size:12px}
+.notes{padding:0 22px}.notes p{margin:6px 0 0;color:#555;min-height:0}.notes p:empty{display:none}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.left{position:static;height:auto}.left>.gestures{overflow:visible}header{position:static}}
+</style></head><body>
+<header><h1>Eton editor</h1><span id="status"></span>
+  <div class="tools">
+    <button id="reset">Reset all</button>
+    <button id="import">Paste settings…</button>
+    <button id="copy">Copy settings</button>
+    <button class="primary" id="save">Save as app defaults</button>
+  </div>
+</header>
+<div class="notes">
+  <textarea id="json" spellcheck="false" placeholder="Paste settings JSON, then click Paste settings again"></textarea>
+  <p id="message"></p>
+</div>
+<div class="layout">
+  <div class="left">
+    <div class="stage" id="stage" data-bg="sky"><div class="eton-slot" id="slot"></div></div>
+    <div class="bar" id="display"></div>
+    <div class="bar" id="acts"></div>
+    <div class="bar" id="moods"></div>
+    <div class="bar" id="motions"></div>
+    <section class="gestures" id="gestures"><h2>Gestures</h2></section>
+  </div>
+  <div>
+    <div id="controls"></div>
+  </div>
+</div>
+<script type="module" src="./src/eton-editor.ts"></script></body></html>

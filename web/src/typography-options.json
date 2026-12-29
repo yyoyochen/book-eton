@@ -1,0 +1,136 @@
+{
+  "fields": {
+    "uiLatin": {
+      "options": "latin",
+      "default": "inter",
+      "label": "English interface"
+    },
+    "uiChinese": {
+      "options": "chinese",
+      "default": "noto-sans-tc",
+      "label": "Chinese interface"
+    },
+    "passageLatin": {
+      "options": "latin",
+      "default": "literata",
+      "label": "English review passage"
+    },
+    "passageChinese": {
+      "options": "chinese",
+      "default": "noto-serif-tc",
+      "label": "Chinese review passage"
+    },
+    "quoteLatin": {
+      "options": "latin",
+      "default": "literata",
+      "label": "English saved text and editor"
+    },
+    "quoteChinese": {
+      "options": "chinese",
+      "default": "noto-serif-tc",
+      "label": "Chinese saved text and editor"
+    },
+    "numbers": {
+      "options": "numbers",
+      "default": "interface",
+      "label": "ISBN and numbers"
+    }
+  },
+  "choices": {
+    "latin": {
+      "inter": {
+        "label": "Inter",
+        "font": "\"Inter\"",
+        "generic": "sans-serif"
+      },
+      "literata": {
+        "label": "Literata",
+        "font": "\"Literata\"",
+        "generic": "serif"
+      },
+      "helvetica-neue": {
+        "label": "Helvetica Neue",
+        "font": "\"Helvetica Neue\", Arial",
+        "generic": "sans-serif"
+      },
+      "arial": {
+        "label": "Arial",
+        "font": "Arial",
+        "generic": "sans-serif"
+      },
+      "verdana": {
+        "label": "Verdana",
+        "font": "Verdana, Arial",
+        "generic": "sans-serif"
+      },
+      "trebuchet": {
+        "label": "Trebuchet MS",
+        "font": "\"Trebuchet MS\", Arial",
+        "generic": "sans-serif"
+      },
+      "georgia": {
+        "label": "Georgia",
+        "font": "Georgia",
+        "generic": "serif"
+      },
+      "eb-garamond": {
+        "label": "EB Garamond",
+        "font": "\"EB Garamond\", Georgia",
+        "generic": "serif"
+      },
+      "libre-caslon-text": {
+        "label": "Libre Caslon Text",
+        "font": "\"Libre Caslon Text\", Georgia",
+        "generic": "serif"
+      },
+      "crimson-pro": {
+        "label": "Crimson Pro",
+        "font": "\"Crimson Pro\", Georgia",
+        "generic": "serif"
+      },
+      "libre-baskerville": {
+        "label": "Libre Baskerville",
+        "font": "\"Libre Baskerville\", Georgia",
+        "generic": "serif"
+      },
+      "palatino": {
+        "label": "Palatino",
+        "font": "\"Palatino Linotype\", Palatino, Georgia",
+        "generic": "serif"
+      },
+      "times-new-roman": {
+        "label": "Times New Roman",
+        "font": "\"Times New Roman\", Georgia",
+        "generic": "serif"
+      }
+    },
+    "chinese": {
+      "noto-sans-tc": {
+        "label": "Noto Sans TC",
+        "font": "\"Noto Sans TC Variable\", \"PingFang TC\", \"Microsoft JhengHei\""
+      },
+      "noto-serif-tc": {
+        "label": "Noto Serif TC",
+        "font": "\"Noto Serif TC Variable\", \"Songti TC\""
+      },
+      "songti-tc": {
+        "label": "Songti TC (when installed)",
+        "font": "\"Songti TC\", \"Noto Serif TC Variable\""
+      }
+    },
+    "numbers": {
+      "interface": {
+        "label": "Match interface",
+        "font": "var(--font-ui)"
+      },
+      "courier-new": {
+        "label": "Courier New",
+        "font": "\"Courier New\", monospace"
+      },
+      "monaco": {
+        "label": "Monaco",
+        "font": "Monaco, monospace"
+      }
+    }
+  }
+}
