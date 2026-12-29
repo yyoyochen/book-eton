@@ -168,6 +168,7 @@ export function bookModel(book: Book) {
       const photo = await resizePhoto(file);
       const saved = await updateBook(book.isbn13, (current) => ({
         ...current, coverPhotos: { ...current.coverPhotos, [face]: photo },
+        ...(face === 'front' ? { color: undefined } : {}),   // read again from the new cover
       }));
       if (!saved) throw new Error('Missing book');
       if (!disposed) {

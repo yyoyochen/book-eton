@@ -20,6 +20,7 @@ import { bookFromShelf, shelfBook } from '../sync';
 import { addFound, bookFinder, catalogResults } from '../book-finder';
 import { bookIsStale, currentBook, go, recentIsbns, setBook, setPendingPhoto, touchBook } from '../state';
 import { warmOcr } from '../ocr';
+import { coverSrc } from '../cover-src';
 import type { Band } from '../vision/band';
 import { queueScan, queuedScans, scanBook, removeQueuedScan, replaceQueuedScan, retakeScanId, setActiveScanId, setRetakeScanId } from '../scan-queue';
 import { readScan } from '../scan-processing';
@@ -675,8 +676,9 @@ export async function cameraScreen(root: HTMLElement, sample?: PreviewSample): P
 
   function coverArt(b: Book) {
     const placeholder = h('span', { class: 'cover-placeholder', 'aria-hidden': 'true' });
-    if (!b.cover) return placeholder;
-    const img = h('img', { src: b.cover, alt: '' });
+    const src = coverSrc(b);
+    if (!src) return placeholder;
+    const img = h('img', { src, alt: '' });
     img.addEventListener('error', () => img.replaceWith(placeholder), { once: true });
     return img;
   }

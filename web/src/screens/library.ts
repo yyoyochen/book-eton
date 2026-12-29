@@ -10,6 +10,7 @@ import { navPill } from '../nav';
 import { t } from '../i18n';
 import { allBooks, allPassages, deleteBook, deletePassage, getBook, getPassage, restorePassage, savePassage, passagesOf, updateBook, type Book, type Passage, changePassage } from '../db';
 import { back, currentBook, go, setBook } from '../state';
+import { coverSrc } from '../cover-src';
 import { langPicker } from './camera';
 import { prefs, updatePrefs } from '../preferences';
 import { sortStretch } from '../sort-field';
@@ -208,7 +209,7 @@ export async function libraryScreen(root: HTMLElement, isbn?: string, view: 'lib
       const book = books.find((item) => item.isbn13 === isbn);
       return h('section', { class: 'quote-group' },
         h('div', { class: 'quote-book' },
-          book?.cover ? h('img', { src: book.cover, alt: '', class: 'cover' }) : h('span', { class: 'cover blank' }),
+          book && coverSrc(book) ? h('img', { src: coverSrc(book), alt: '', class: 'cover' }) : h('span', { class: 'cover blank' }),
           h('div', {}, h('strong', {}, book?.title ?? isbn), book?.author ? h('p', { class: 'muted small' }, book.author) : null)),
         h('ul', { class: 'passages' }, quotes.map((quote) => quoteRow(quote, refresh))));
     }));
@@ -283,14 +284,14 @@ export async function libraryScreen(root: HTMLElement, isbn?: string, view: 'lib
     }
     // Cover colours are read once from the cover images and kept on the book.
     async function ensureColours() {
-      const todo = rows.filter((r) => !r.book.color && r.book.cover);
+      const todo = rows.filter((r) => !r.book.color && coverSrc(r.book));
       if (!todo.length) return;
       metaLeft.textContent = t('Reading colors…');
       let next = 0;
       await Promise.all(Array.from({ length: 8 }, async () => {
         while (next < todo.length) {
           const r = todo[next++];
-          const c = await coverColour(r.book.cover!);
+          const c = await coverColour(coverSrc(r.book)!);
           if (c) { r.book.color = c; await updateBook(r.book.isbn13, (cur) => ({ ...cur, color: c })); }
         }
       }));
@@ -360,8 +361,9 @@ export async function libraryScreen(root: HTMLElement, isbn?: string, view: 'lib
 
 function coverOrBlank(b: Book): HTMLElement {
   const blank = () => h('span', { class: 'cover blank' }, h('b', {}, b.title), ' ', h('i', {}, b.author));
-  if (!b.cover) return blank();
-  const img = h('img', { src: b.cover, alt: '', loading: 'lazy', draggable: 'false' });
+  const src = coverSrc(b);
+  if (!src) return blank();
+  const img = h('img', { src, alt: '', loading: 'lazy', draggable: 'false' });
   img.addEventListener('error', () => img.replaceWith(blank()), { once: true });
   return img;
 }
