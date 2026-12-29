@@ -1,0 +1,1 @@
+var e=new URL(`walden-spine-D-SchcjU.jpg`,import.meta.url).href;export{e as default};

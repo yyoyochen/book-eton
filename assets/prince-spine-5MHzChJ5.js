@@ -1,0 +1,1 @@
+var e=new URL(`prince-spine-DnM8j7EG.jpg`,import.meta.url).href;export{e as default};
